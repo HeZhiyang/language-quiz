@@ -1,0 +1,354 @@
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>「で」还是「に」？——场所助词自主练习</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f4f6fa;color:#1f2430;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans JP","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:20px;margin:6px 0 4px;letter-spacing:.01em}
+.sub{margin:0 0 14px;color:#66708a;font-size:13px}
+.goal{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 10px rgba(25,40,80,.06);border-left:4px solid #4a7cff}
+.goal h2{font-size:14px;margin:0 0 6px;color:#2b3550}
+.goal p{margin:0;font-size:14px;color:#3a4256}
+.progress-box{margin:14px 0 4px}
+.progress-top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#66708a;margin-bottom:6px}
+.bar{height:8px;background:#e3e8f3;border-radius:99px;overflow:hidden}
+.bar-in{height:100%;width:0;background:linear-gradient(90deg,#4a7cff,#7a5cff);transition:width .25s ease}
+.card{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 10px rgba(25,40,80,.06)}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.qnum{font-size:13px;font-weight:700;color:#4a7cff}
+.stage{font-size:11.5px;color:#7c6cff;background:#f0eeff;border-radius:99px;padding:2px 8px}
+.jp{font-size:17px;letter-spacing:.02em;margin:2px 0 12px;line-height:1.8;font-family:-apple-system,"Hiragino Sans","Yu Gothic","Noto Sans JP","PingFang SC",sans-serif}
+.blank{color:#4a7cff;font-weight:700}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#f7f9fd;border:1.5px solid #e2e8f4;border-radius:11px;padding:11px 12px;font-size:16px;color:#1f2430;cursor:pointer;transition:background .15s,border-color .15s,transform .1s;font-family:inherit}
+.opt:active{transform:scale(.995)}
+.letter{width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:#e7ecf8;color:#5a6a90;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.opt-jp{font-weight:600}
+.opt.chosen{border-color:#4a7cff;background:#eef3ff}
+.opt.chosen .letter{background:#4a7cff;color:#fff}
+.opt.correct{border-color:#1fa971;background:#ebfaf3}
+.opt.correct .letter{background:#1fa971;color:#fff}
+.opt.wrong{border-color:#e0503c;background:#fdeeeb}
+.opt.wrong .letter{background:#e0503c;color:#fff}
+.badge{margin-left:auto;font-size:11.5px;color:#5a6a90;white-space:nowrap}
+.opt.correct .badge{color:#1fa971}
+.opt.wrong .badge{color:#e0503c}
+.opt[disabled]{cursor:default;opacity:1}
+.fb{margin-top:12px;border-radius:12px;padding:11px 12px;font-size:14px}
+.fb.ok{background:#f2fbf6;border:1px solid #cdeedd}
+.fb.no{background:#fdf4f2;border:1px solid #f6d5cd}
+.fb-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13.5px;margin-bottom:8px}
+.res-tag{font-weight:700;border-radius:99px;padding:2px 9px;font-size:12px;color:#fff}
+.fb.ok .res-tag{background:#1fa971}
+.fb.no .res-tag{background:#e0503c}
+.why{margin:0 0 8px}
+.why-title{margin:0 0 4px;color:#66708a;font-size:13px}
+.others{margin:0;padding-left:18px;color:#3a4256}
+.others li{margin:5px 0}
+.full{margin:10px 0 0;padding-top:8px;border-top:1px dashed #dbe2f0;font-size:15px}
+.zh{color:#66708a;font-size:13.5px}
+.result{margin:16px 0 0}
+.score-box{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 2px 10px rgba(25,40,80,.06)}
+.score-num{font-size:36px;font-weight:800;color:#4a7cff}
+.score-slash{color:#66708a;margin-left:6px;font-size:16px}
+.score-sub{margin:6px 0 4px;color:#66708a;font-size:13px}
+.score-tip{margin:6px 0 0;font-size:14px}
+.actions{display:flex;flex-direction:column;gap:10px;margin:18px 0 8px}
+.btn{border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;width:100%;font-family:inherit}
+.btn.primary{background:linear-gradient(135deg,#4a7cff,#7a5cff);color:#fff;box-shadow:0 6px 16px rgba(74,124,255,.28)}
+.btn.warn{background:#fff3e8;color:#c8621a;border:1.5px solid #f6d0ad}
+.btn.ghost{background:#eef2fb;color:#3a4256}
+.foot{text-align:center;font-size:12px;color:#8b93a8;margin:16px 0 0}
+.hidden{display:none !important}
+.shake{animation:shake .6s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:rgba(31,36,48,.95);color:#fff;font-size:14px;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:88vw;text-align:center;z-index:50}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.rtl{direction:rtl;unicode-bidi:isolate;text-align:right}
+@media (max-width:360px){.jp{font-size:16px}.wrap{padding:14px 12px 48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>「で」还是「に」？</h1>
+<p class="sub">初级日语 · 动作场所与存在场所 · 手机端自主练习</p>    <div class="goal">
+<h2>学习目标</h2>
+<p>能根据谓语选择表示场所的助词：动作动词（読む・食べる・勉強する・会う…）用 <b>で</b>；存在句（あります・います）用 <b>に</b>。</p>
+</div>
+    <div class="progress-box">
+<div class="progress-top">
+<span id="roundLabel">全部题目（共 5 题）</span>
+<span id="progressText">已作答 0 / 5</span>
+</div>
+<div class="bar"><div class="bar-in" id="barIn"></div></div>
+</div>  </header>  <main id="quiz"></main>  <section id="result" class="result hidden"></section>  <div class="actions">
+<button id="btnSubmit" class="btn primary" type="button">交卷</button>
+<button id="btnWrong" class="btn warn hidden" type="button">只练错题</button>
+<button id="btnAll" class="btn ghost hidden" type="button">全部重做</button>
+</div>  <p class="foot">共 5 题，每题 1 分 · 交卷前可反复改选 · 离线可用，无需登录</p>
+</div><div id="toast" role="status" aria-live="polite"></div><script>
+(function () {
+"use strict";
+
+var LETTERS = ["A", "B", "C", "D"];
+
+var BANK = [
+{
+id: 1,
+stage: "理解",
+jp: "教室{b}日本語を 勉強します。",
+zh: "在教室学日语。",
+options: [
+{ text: "に", note: "「に」表示存在的场所、动作的归着点或移动的方向，不能标记动作进行的场所。" },
+{ text: "で", note: "「勉強します」是动作动词，动作进行的场所要用「で」，所以「教室で」正确。" },
+{ text: "を", note: "「を」标记动作的直接对象，本句的对象已经是「日本語」，教室不是被学习的东西。" },
+{ text: "へ", note: "「へ」表示移动的方向，要和「行きます・来ます・帰ります」等移动动词搭配，不能和「勉強します」连用。" }
+],
+answer: 1
+},
+{
+id: 2,
+stage: "理解",
+jp: "机の 上{b}本が 三冊 あります。",
+zh: "桌子上有三本书。",
+options: [
+{ text: "で", note: "「で」表示动作进行的场所，而「あります」是存在句、不是动作，场所不能用「で」。" },
+{ text: "を", note: "「あります」是自动词，前面不能接「を」；「を」要跟他动词（如「置きます」）搭配。" },
+{ text: "に", note: "「あります」是存在句，事物存在的场所用「に」：「机の上に本があります」。这是正确的。" },
+{ text: "が", note: "「が」在这里标记存在的主体（本が），一个名词后面不能再接「が」来标记场所。" }
+],
+answer: 2
+},
+{
+id: 3,
+stage: "日常情境",
+jp: "日曜日、家族と レストラン{b}晩ご飯を 食べました。",
+zh: "星期天和家人一起在餐厅吃了晚饭。",
+options: [
+{ text: "に", note: "把中文“在餐厅”直接翻成「に」是最常见的误用；「に」表示存在或方向，不表示动作场所。" },
+{ text: "を", note: "「を」标记吃的对象，本句对象已经是「晩ご飯」，餐厅不是被吃的东西。" },
+{ text: "へ", note: "「へ」表示移动的方向，要说「レストランへ行きます」；「食べました」不是移动动词。" },
+{ text: "で", note: "「食べました」是动作动词，动作进行的场所用「で」：「レストランで食べました」。这是正确的。" }
+],
+answer: 3
+},
+{
+id: 4,
+stage: "日常情境",
+jp: "昨日、デパート{b}田中さんに 会いました。",
+zh: "昨天在百货商店遇到了田中先生。",
+options: [
+{ text: "で", note: "「会いました」是动作，动作发生的场所「デパート」要用「で」；见的对象另由「田中さんに」的「に」承担。这是正确的。" },
+{ text: "に", note: "句中「田中さんに」的「に」已经标记了“见的对象”，同一个「に」不能再标记地点，这是本题最典型的误用。" },
+{ text: "を", note: "「会います」的对象用「に」，地点更不能用「を」；「デパートを会いました」不成立。" },
+{ text: "へ", note: "「へ」表示移动的方向，与「会いました」不搭配；只有「デパートへ行きました」这类移动句才用「へ」。" }
+],
+answer: 0
+},
+{
+id: 5,
+stage: "迁移新场景",
+jp: "わたしの 部屋{b}小さい テレビが あります。",
+zh: "我的房间里有一台小电视。",
+options: [
+{ text: "で", note: "「あります」是存在句、不是动作，场所不能用「で」；用「で」就变成“在房间里做某事”的意思了。" },
+{ text: "に", note: "存在句的基本句型是「場所に 物が あります」，场所用「に」，所以「部屋に」正确。" },
+{ text: "が", note: "「小さいテレビが」已经用「が」标记了存在的主体，场所位置不能再放一个「が」。" },
+{ text: "を", note: "「あります」是自动词，不能带「を」；「を」要用在「テレビを 見ます」这样的他动词句里。" }
+],
+answer: 1
+}
+];
+
+var currentSet = BANK.slice();
+var answers = {};
+var submitted = false;
+
+var quizEl = document.getElementById("quiz");
+var resultEl = document.getElementById("result");
+var btnSubmit = document.getElementById("btnSubmit");
+var btnWrong = document.getElementById("btnWrong");
+var btnAll = document.getElementById("btnAll");
+var progressText = document.getElementById("progressText");
+var barIn = document.getElementById("barIn");
+var roundLabel = document.getElementById("roundLabel");
+var toastEl = document.getElementById("toast");
+
+var toastTimer = null;
+
+function showToast(msg) {
+toastEl.textContent = msg;
+toastEl.classList.add("show");
+if (toastTimer) { clearTimeout(toastTimer); }
+toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+}
+
+function sentence(q, fill) {
+return q.jp.split("{b}").join(fill);
+}
+
+function cardHTML(q, pos) {
+var optsHTML = q.options.map(function (o, oi) {
+var cls = "opt";
+var badge = "";
+if (submitted) {
+if (oi === q.answer) { cls += " correct"; }
+if (answers[q.id] === oi && oi !== q.answer) { cls += " wrong"; }
+if (answers[q.id] === oi) { badge = '<span class="badge">你的选择</span>'; }
+} else if (answers[q.id] === oi) {
+cls += " chosen";
+}
+var disabled = submitted ? " disabled" : "";
+return '<button class="' + cls + '" type="button" data-q="' + q.id + '" data-o="' + oi + '"' + disabled + '>' +
+'<span class="letter">' + LETTERS[oi] + '</span>' +
+'<span class="opt-jp">' + o.text + '</span>' + badge +
+'</button>';
+}).join("");
+
+var fb = "";
+if (submitted) {
+var picked = answers[q.id];
+var ok = (picked === q.answer);
+var pickedTxt = LETTERS[picked] + ". " + q.options[picked].text;
+var ansTxt = LETTERS[q.answer] + ". " + q.options[q.answer].text;
+var others = q.options.map(function (o, oi) {
+if (oi === q.answer) { return ""; }
+return "<li><b>" + LETTERS[oi] + ". " + o.text + "</b>：" + o.note + "</li>";
+}).join("");
+fb = '<div class="fb ' + (ok ? "ok" : "no") + '">' +
+'<div class="fb-head">' +
+'<span class="res-tag">' + (ok ? "回答正确" : "回答错误") + '</span>' +
+'<span>你的选择：<b>' + pickedTxt + '</b></span>' +
+'<span>正确答案：<b>' + ansTxt + '</b></span>' +
+'</div>' +
+'<p class="why"><b>正确依据：</b>' + q.options[q.answer].note + '</p>' +
+'<p class="why-title">其余选项为什么不合适：</p>' +
+'<ul class="others">' + others + '</ul>' +
+'<p class="full"><b>完整句：</b>' + sentence(q, "<b>" + q.options[q.answer].text + "</b>") +
+'<br><span class="zh">' + q.zh + '</span></p>' +
+'</div>';
+}
+
+return '<article class="card" id="q-' + pos + '" data-pos="' + pos + '">' +
+'<div class="card-head"><span class="qnum">第 ' + (pos + 1) + ' 题</span>' +
+'<span class="stage">' + q.stage + '</span></div>' +
+'<p class="jp">' + sentence(q, '<span class="blank">（　）</span>') + '</p>' +
+'<div class="options">' + optsHTML + '</div>' +
+fb +
+'</article>';
+}
+
+function updateProgress() {
+var total = currentSet.length;
+var done = currentSet.filter(function (q) { return answers[q.id] !== undefined; }).length;
+progressText.textContent = "已作答 " + done + " / " + total;
+barIn.style.width = (total ? (done / total * 100) : 0) + "%";
+}
+
+function render() {
+quizEl.innerHTML = currentSet.map(function (q, i) { return cardHTML(q, i); }).join("");
+if (submitted) {
+btnSubmit.classList.add("hidden");
+} else {
+btnSubmit.classList.remove("hidden");
+btnWrong.classList.add("hidden");
+btnAll.classList.add("hidden");
+resultEl.classList.add("hidden");
+resultEl.innerHTML = "";
+}
+updateProgress();
+}
+
+function showResult() {
+var total = currentSet.length;
+var score = currentSet.filter(function (q) { return answers[q.id] === q.answer; }).length;
+var wrongCount = total - score;
+var pct = total ? Math.round(score / total * 100) : 0;
+
+resultEl.classList.remove("hidden");
+resultEl.innerHTML = '<div class="score-box">' +
+'<div><span class="score-num">' + score + '</span><span class="score-slash">/ ' + total + ' 题</span></div>' +
+'<p class="score-sub">本轮得分（每题 1 分）· 正确率 ' + pct + '%</p>' +
+'<p class="score-tip">' + (wrongCount === 0
+? "全对！动作场所用「で」、存在场所用「に」，判断已经很稳了。"
+: "还有 " + wrongCount + " 题需要再看一遍解析，可以点下面的「只练错题」重练一轮。") +
+'</p></div>';
+
+btnWrong.classList.toggle("hidden", wrongCount === 0);
+btnAll.classList.remove("hidden");
+resultEl.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+quizEl.addEventListener("click", function (e) {
+var btn = e.target.closest ? e.target.closest(".opt") : null;
+if (!btn || submitted) { return; }
+var qid = Number(btn.getAttribute("data-q"));
+var oi = Number(btn.getAttribute("data-o"));
+answers[qid] = oi;
+var card = btn.closest(".card");
+if (card) {
+var all = card.querySelectorAll(".opt");
+for (var i = 0; i < all.length; i++) {
+if (Number(all[i].getAttribute("data-o")) === oi) {
+all[i].classList.add("chosen");
+} else {
+all[i].classList.remove("chosen");
+}
+}
+}
+updateProgress();
+});
+
+btnSubmit.addEventListener("click", function () {
+var missing = [];
+for (var i = 0; i < currentSet.length; i++) {
+if (answers[currentSet[i].id] === undefined) { missing.push(i); }
+}
+if (missing.length > 0) {
+var nums = missing.map(function (n) { return n + 1; }).join("、");
+showToast("第 " + nums + " 题还没有作答，请先选择答案再交卷。");
+var el = document.getElementById("q-" + missing[0]);
+if (el) {
+el.scrollIntoView({ behavior: "smooth", block: "center" });
+el.classList.add("shake");
+setTimeout(function () { el.classList.remove("shake"); }, 800);
+}
+return;
+}
+submitted = true;
+render();
+showResult();
+});
+
+btnWrong.addEventListener("click", function () {
+var wrongQs = currentSet.filter(function (q) { return answers[q.id] !== q.answer; });
+if (wrongQs.length === 0) { return; }
+currentSet = wrongQs;
+answers = {};
+submitted = false;
+roundLabel.textContent = "错题重练（共 " + currentSet.length + " 题）";
+render();
+window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+btnAll.addEventListener("click", function () {
+currentSet = BANK.slice();
+answers = {};
+submitted = false;
+roundLabel.textContent = "全部题目（共 " + BANK.length + " 题）";
+render();
+window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// 初始化
+roundLabel.textContent = "全部题目（共 " + BANK.length + " 题）";
+render();
+})();
+</script></body>
+</html>
